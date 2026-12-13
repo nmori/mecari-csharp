@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>MeCab</RootNamespace>
+    <AssemblyName>Mecari.MeCabCompat</AssemblyName>
+    <Description>MeCab-compatible API (MeCabTagger / Tagger / mecab_* functions) on top of the Mecari C# port.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mecari\Mecari.csproj" />
+  </ItemGroup>
+
+</Project>

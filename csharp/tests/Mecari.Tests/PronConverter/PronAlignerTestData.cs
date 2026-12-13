@@ -1,0 +1,51 @@
+// Copyright 2026 Google LLC.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+
+// Test helper shared by the pron_converter tests: builds a
+// `PronAlignerDataFbs` FlatBuffer like the C++ tests'
+// MakeTestPronAlignerFlatBuffer().
+
+using Google.FlatBuffers;
+using Mecari.Deps.EliasFano;
+using Mecari.PronConverter;
+using Subako.Nlp.Flatbuffers;
+using Fbs = global::mecari.japanese_pron_aligner;
+
+namespace Mecari.Tests.PronConverter;
+
+internal static class PronAlignerTestData
+{
+    public static byte[] MakeFlatBuffer(IEnumerable<(string Surface, string Pron, ushort Cost)> pairs)
+    {
+        List<(ulong Fp, ushort Cost)> entries =
+            pairs.Select(p => (PronAlignerData.Fingerprint(p.Surface, p.Pron), p.Cost)).ToList();
+        entries.Sort((a, b) => a.CompareTo(b));
+
+        var encoder = new Encoder2(Mecari.Deps.EliasFano.Options.Index.Zeros | Mecari.Deps.EliasFano.Options.Index.Ones);
+        foreach ((ulong fp, _) in entries)
+        {
+            Assert.True(encoder.Append(fp));
+        }
+        byte[] encodedFps = encoder.Finalize();
+
+        var fbb = new FlatBufferBuilder(1024);
+        FlatbuffersBuild.ForceVectorAlignment(fbb, encodedFps.Length, sizeof(byte), 8);
+        VectorOffset fbFps = FlatbuffersBuild.CreateVector<byte>(fbb, encodedFps);
+        ushort[] costs = entries.Select(e => e.Cost).ToArray();
+        VectorOffset fbCosts = FlatbuffersBuild.CreateVector<ushort>(fbb, costs);
+        fbb.Finish(Fbs.PronAlignerDataFbs.CreatePronAlignerDataFbs(fbb, fbFps, fbCosts).Value);
+        return FlatbuffersBuild.GetFinishedBytes(fbb).ToArray();
+    }
+}

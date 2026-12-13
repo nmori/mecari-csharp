@@ -1,0 +1,1 @@
+Vendored from https://github.com/google/subako-nlp at dd8a8503b89a698cacf761ce489f62c8655f1676

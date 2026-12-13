@@ -1,0 +1,8 @@
+.models/
+.oracle/web/
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+.ref/

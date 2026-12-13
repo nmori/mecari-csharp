@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Subako.Nlp</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Mecari.Deps/Mecari.Deps.csproj" />
+    <PackageReference Include="Google.FlatBuffers" />
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.Tools" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Protobuf Include="../../schemas/subako_nlp/**/*.proto" Exclude="../../schemas/subako_nlp/**/testdata/**" ProtoRoot="../../schemas" GrpcServices="None" />
+  </ItemGroup>
+</Project>

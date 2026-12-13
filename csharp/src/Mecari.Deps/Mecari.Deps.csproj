@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Ports of third-party C/C++ dependencies used by Mecari and Subako NLP:
+       abseil-like status types, farmhash, gloop Elias-Fano coding and CSV,
+       marisa-trie, and an ICU native interop layer. -->
+  <PropertyGroup>
+    <RootNamespace>Mecari.Deps</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.IO.Hashing" />
+    <PackageReference Include="SharpCompress" />
+  </ItemGroup>
+</Project>

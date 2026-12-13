@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Mecari</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Subako.Nlp/Subako.Nlp.csproj" />
+    <PackageReference Include="Grpc.Tools" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Protobuf Include="../../../origin/mecari/**/*.proto" ProtoRoot="../../../origin" AdditionalImportDirs="../../schemas" GrpcServices="None" />
+  </ItemGroup>
+  <!-- semiotic data -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\data\confident_cc_tlds.txt" LogicalName="mecari/semiotic/data/confident_cc_tlds.txt" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\data\confident_non_cc_tlds.txt" LogicalName="mecari/semiotic/data/confident_non_cc_tlds.txt" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\time_zone_data\time_zones.txt" LogicalName="mecari/semiotic/time_zone_data/time_zones.txt" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\time_zone_data\time_zone_prons_ja_jp.tsv" LogicalName="mecari/semiotic/time_zone_data/time_zone_prons_ja_jp.tsv" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\currencies_with_dollar_affix.txt" LogicalName="mecari/semiotic/japanese_monetary_data/data/currencies_with_dollar_affix.txt" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\currency_symbols_to_iso.tsv" LogicalName="mecari/semiotic/japanese_monetary_data/data/currency_symbols_to_iso.tsv" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\currency_symbols_with_abbreviated_country_to_iso.tsv" LogicalName="mecari/semiotic/japanese_monetary_data/data/currency_symbols_with_abbreviated_country_to_iso.tsv" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\iso4217_code_mappings.tsv" LogicalName="mecari/semiotic/japanese_monetary_data/data/iso4217_code_mappings.tsv" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\iso4217_currencies_0_subunits.txt" LogicalName="mecari/semiotic/japanese_monetary_data/data/iso4217_currencies_0_subunits.txt" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\iso4217_currencies_1000_subunits.txt" LogicalName="mecari/semiotic/japanese_monetary_data/data/iso4217_currencies_1000_subunits.txt" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\iso4217_currencies_100_subunits.txt" LogicalName="mecari/semiotic/japanese_monetary_data/data/iso4217_currencies_100_subunits.txt" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\iso4217_currencies_100_subunits_eurozone_legacy.txt" LogicalName="mecari/semiotic/japanese_monetary_data/data/iso4217_currencies_100_subunits_eurozone_legacy.txt" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\iso4217_currencies_5_subunits.txt" LogicalName="mecari/semiotic/japanese_monetary_data/data/iso4217_currencies_5_subunits.txt" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\pron_subunit_with_country.tsv" LogicalName="mecari/semiotic/japanese_monetary_data/data/pron_subunit_with_country.tsv" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\pron_subunit_without_country.tsv" LogicalName="mecari/semiotic/japanese_monetary_data/data/pron_subunit_without_country.tsv" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\pron_unit_with_country.tsv" LogicalName="mecari/semiotic/japanese_monetary_data/data/pron_unit_with_country.tsv" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\pron_unit_without_country.tsv" LogicalName="mecari/semiotic/japanese_monetary_data/data/pron_unit_without_country.tsv" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\symbol_to_iso4217.tsv" LogicalName="mecari/semiotic/japanese_monetary_data/data/symbol_to_iso4217.tsv" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\symbol_to_iso4217_with_country.tsv" LogicalName="mecari/semiotic/japanese_monetary_data/data/symbol_to_iso4217_with_country.tsv" />
+    <EmbeddedResource Include="..\..\..\origin\mecari\semiotic\japanese_monetary_data\data\symbol_to_iso4217_without_country.tsv" LogicalName="mecari/semiotic/japanese_monetary_data/data/symbol_to_iso4217_without_country.tsv" />
+  </ItemGroup>
+  <!-- foreign_script data -->
+  <ItemGroup>
+    <EmbeddedResource Include="../../../origin/mecari/foreign_script/foreign_to_kana/hiragana_to_romaji.tsv" LogicalName="mecari/foreign_script/foreign_to_kana/hiragana_to_romaji.tsv" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+# .NET build outputs
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# local git worktrees
+/.worktrees/

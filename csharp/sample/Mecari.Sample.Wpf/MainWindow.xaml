@@ -1,0 +1,79 @@
+<Window x:Class="Mecari.Sample.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mecari C# サンプル — 読みとアクセントの予測"
+        Width="1040" Height="780" MinWidth="640" MinHeight="480"
+        FontFamily="Yu Gothic UI, Meiryo UI, Segoe UI"
+        Background="#F7F7F5"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="18,14,18,14">
+
+    <!-- Header, model / view switches, input -->
+    <StackPanel DockPanel.Dock="Top">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="Mecari" FontSize="26" FontWeight="Bold" />
+        <TextBlock Text="C# (.NET 10) サンプル" FontSize="14" Margin="10,0,0,4"
+                   VerticalAlignment="Bottom" Foreground="{StaticResource MutedBrush}" />
+      </StackPanel>
+      <TextBlock Foreground="{StaticResource MutedBrush}" FontSize="12.5" Margin="0,2,0,0" TextWrapping="Wrap"
+                 Text="日本語を入力すると、読みとピッチアクセントの予測がその場で表示されます。解析はこのPC上の C# 版 Mecari が行います。" />
+
+      <DockPanel Margin="0,12,0,0" LastChildFill="True">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <RadioButton x:Name="AccentViewButton" GroupName="View" Style="{StaticResource PillToggle}"
+                       Content="読み・アクセント" IsChecked="True" Checked="OnViewChanged" />
+          <RadioButton x:Name="RubyViewButton" GroupName="View" Style="{StaticResource PillToggle}"
+                       Content="ふりがな" Checked="OnViewChanged" Margin="0" />
+        </StackPanel>
+        <WrapPanel x:Name="ModelPanel" VerticalAlignment="Center" />
+      </DockPanel>
+
+      <Border Background="White" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+              CornerRadius="8" Margin="0,10,0,0" Padding="2">
+        <TextBox x:Name="InputBox" BorderThickness="0" AcceptsReturn="True" TextWrapping="Wrap"
+                 MinHeight="92" MaxHeight="220" VerticalScrollBarVisibility="Auto"
+                 FontSize="17" Padding="8,6" TextChanged="OnInputChanged"
+                 Text="東京都に行きました。&#x0a;2026年12月13日の午後3時15分に1,234円を払った。&#x0a;GoogleのMecariは日本語の読みを予測します。" />
+      </Border>
+
+      <DockPanel Margin="0,8,0,0">
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,2,12,0">
+          <Ellipse x:Name="StatusDot" Width="9" Height="9" Fill="#F59F00" VerticalAlignment="Center" />
+          <TextBlock x:Name="StatusText" Margin="6,0,0,0" FontSize="12.5"
+                     Foreground="{StaticResource MutedBrush}" Text="モデルを読み込んでいます…" />
+        </StackPanel>
+        <WrapPanel x:Name="ExamplePanel" HorizontalAlignment="Right">
+          <TextBlock Text="例：" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,2,4,0" />
+        </WrapPanel>
+      </DockPanel>
+    </StackPanel>
+
+    <!-- Legend and token details -->
+    <StackPanel DockPanel.Dock="Bottom">
+      <Expander Header="トークンの詳細" Margin="0,4,0,0" Foreground="{StaticResource MutedBrush}">
+        <DataGrid x:Name="TokenGrid" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="230"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" Margin="0,6,0,0"
+                  HorizontalGridLinesBrush="{StaticResource LineBrush}" CanUserAddRows="False">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="表層" Binding="{Binding Surface}" />
+            <DataGridTextColumn Header="正規化" Binding="{Binding Norm}" />
+            <DataGridTextColumn Header="読み" Binding="{Binding Pron}" />
+            <DataGridTextColumn Header="アクセント" Binding="{Binding Accent}" />
+            <DataGridTextColumn Header="数詞など" Binding="{Binding Semiotic}" />
+            <DataGridTextColumn Header="外国語" Binding="{Binding Foreign}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Expander>
+      <TextBlock Margin="0,8,0,0" FontSize="11.5" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
+                 Text="見かた：線の高さが音の高さで、線が下がる所がアクセントの下がり目です。読みの間の小さなすき間はアクセント句の切れ目、点線の下線は数字・日付・金額などの読み上げ、斜体は外国語の文字から推定した読みです。アクセントは *_pitch モデルのときだけ表示されます。" />
+    </StackPanel>
+
+    <!-- Results -->
+    <Border Background="White" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+            CornerRadius="10" Margin="0,12,0,8">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="OutputPanel" Margin="16,10" />
+      </ScrollViewer>
+    </Border>
+  </DockPanel>
+</Window>

@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/sample/">
+    <Project Path="sample/Mecari.Sample.Wpf/Mecari.Sample.Wpf.csproj" />
+  </Folder>
+  <Project Path="src/Mecari.Cli/Mecari.Cli.csproj" />
+  <Project Path="src/Mecari.Deps/Mecari.Deps.csproj" />
+  <Project Path="src/Mecari.MeCabCompat/Mecari.MeCabCompat.csproj" />
+  <Project Path="src/Mecari/Mecari.csproj" />
+  <Project Path="src/Subako.Nlp/Subako.Nlp.csproj" />
+  <Project Path="tests/Mecari.Cli.Tests/Mecari.Cli.Tests.csproj" />
+  <Project Path="tests/Mecari.Deps.Tests/Mecari.Deps.Tests.csproj" />
+  <Project Path="tests/Mecari.MeCabCompat.Tests/Mecari.MeCabCompat.Tests.csproj" />
+  <Project Path="tests/Mecari.Tests/Mecari.Tests.csproj" />
+  <Project Path="tests/Subako.Nlp.Tests/Subako.Nlp.Tests.csproj" />
+</Solution>
