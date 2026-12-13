@@ -6,6 +6,7 @@ C# / .NET 10 に移植したものです。公開モデルをそのまま読み�
 
 A C# / .NET 10 port of [Mecari](https://github.com/google/mecari), Google's
 Japanese pronunciation and pitch-accent predictor.
+<img width="1020" height="770" alt="image" src="https://github.com/user-attachments/assets/c65957dd-edb6-4496-a6d1-b63e4c4b67da" />
 
 ## 構成 / Layout
 
